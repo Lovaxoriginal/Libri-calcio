@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attestato del Numero 1 – I Sogni del Calcio</title>
+  <style>
+    :root {
+      --verde: #1b5e20;
+      --verde-chiaro: #e8f5e9;
+      --oro: #c59b27;
+      --testo: #1f2933;
+      --bordo: #2e7d32;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Georgia", "Liberation Serif", serif;
+      background: #f3f5f4;
+      color: var(--testo);
+      padding: 24px 14px 48px;
+    }
+
+    .controlli {
+      max-width: 820px;
+      margin: 0 auto 24px;
+      background: #ffffff;
+      border: 1px solid #d5dfd8;
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .controlli h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: var(--verde);
+    }
+
+    .griglia-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      border: 1px solid #b8c7bc;
+      border-radius: 8px;
+      background: #fafcfb;
+    }
+
+    .bottoni {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: bold;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-stampa {
+      background: var(--verde);
+      color: #ffffff;
+    }
+
+    .btn-reset {
+      background: #e6ece7;
+      color: var(--testo);
+    }
+
+    .foglio-wrapper {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .attestato {
+      background: #ffffff;
+      border: 6px double var(--bordo);
+      outline: 2px solid var(--oro);
+      outline-offset: -12px;
+      padding: 42px 44px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .collana {
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--verde);
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .titolo {
+      font-size: 2.1rem;
+      margin: 6px 0 14px;
+      color: var(--verde);
+    }
+
+    .sottotitolo {
+      font-size: 1.05rem;
+      margin: 0 auto 22px;
+      max-width: 620px;
+      line-height: 1.5;
+    }
+
+    .nome-giocatore {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #111827;
+      border-bottom: 2px solid var(--oro);
+      display: inline-block;
+      min-width: 320px;
+      padding: 4px 18px 8px;
+      margin: 8px 0 20px;
+    }
+
+    .testo-diploma {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      max-width: 650px;
+      margin: 0 auto 28px;
+    }
+
+    .firme {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-top: 34px;
+      padding-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    .firma-box {
+      flex: 1;
+      text-align: center;
+    }
+
+    .linea-firma {
+      border-top: 1px solid #6b7280;
+      padding-top: 6px;
+      margin-top: 28px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .controlli {
+        display: none;
+      }
+      .attestato {
+        box-shadow: none;
+        width: 100%;
+        min-height: 95vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="controlli">
+    <h2>Personalizza l'Attestato di Lettura e Sfide</h2>
+    <div class="griglia-form">
+      <div>
+        <label for="inputNome">Nome del giovane giocatore</label>
+        <input id="inputNome" type="text" placeholder="Es. Christian" value="Christian" />
+      </div>
+      <div>
+        <label for="inputRuolo">Titolo / Ruolo</label>
+        <input id="inputRuolo" type="text" value="Portiere — Il Numero 1" />
+      </div>
+      <div>
+        <label for="inputData">Data</label>
+        <input id="inputData" type="date" />
+      </div>
+    </div>
+    <div class="bottoni">
+      <button class="btn-stampa" type="button" onclick="window.print()">Stampa / Salva PDF</button>
+      <button class="btn-reset" type="button" id="btnReset">Ripristina predefiniti</button>
+    </div>
+  </div>
+
+  <div class="foglio-wrapper">
+    <section class="attestato" aria-label="Attestato">
+      <div class="collana">I Sogni del Calcio • Volume 1</div>
+      <h1 class="titolo">Attestato del Numero 1</h1>
+      <p class="sottotitolo">Si certifica con stima che</p>
+      <div class="nome-giocatore" id="outNome">Christian</div>
+      <p class="testo-diploma">
+        ha completato la lettura di <strong><em>Il Sogno del Portiere</em></strong>, affrontando con coraggio,
+        ascolto e spirito di squadra le sfide tra i pali, la gestione dell'errore, la voce in difesa
+        e la voglia di rialzarsi ogni volta — nel ruolo di <strong id="outRuolo">Portiere — Il Numero 1</strong>.
+      </p>
+      <div class="firme">
+        <div class="firma-box">
+          <div class="linea-firma" id="outData">—</div>
+          <div>Data</div>
+        </div>
+        <div class="firma-box">
+          <div class="linea-firma">I Sogni del Calcio</div>
+          <div>Collana per Giovani Giocatori</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const inputNome = document.getElementById("inputNome");
+    const inputRuolo = document.getElementById("inputRuolo");
+    const inputData = document.getElementById("inputData");
+    const outNome = document.getElementById("outNome");
+    const outRuolo = document.getElementById("outRuolo");
+    const outData = document.getElementById("outData");
+    const btnReset = document.getElementById("btnReset");
+
+    function formattaData(isoString) {
+      if (!isoString) return "—";
+      const parti = isoString.split("-");
+      if (parti.length !== 3) return isoString;
+      return `${parti[2]}/${parti[1]}/${parti[0]}`;
+    }
+
+    function aggiorna() {
+      const nome = inputNome.value.trim();
+      const ruolo = inputRuolo.value.trim();
+      outNome.textContent = nome || "Giovane Giocatore";
+      outRuolo.textContent = ruolo || "Portiere — Il Numero 1";
+      outData.textContent = formattaData(inputData.value);
+    }
+
+    const oggi = new Date().toISOString().split("T")[0];
+    inputData.value = oggi;
+    aggiorna();
+
+    inputNome.addEventListener("input", aggiorna);
+    inputRuolo.addEventListener("input", aggiorna);
+    inputData.addEventListener("change", aggiorna);
+
+    btnReset.addEventListener("click", () => {
+      inputNome.value = "Christian";
+      inputRuolo.value = "Portiere — Il Numero 1";
+      inputData.value = oggi;
+      aggiorna();
+    });
+  </script>
+</body>
+</html>
