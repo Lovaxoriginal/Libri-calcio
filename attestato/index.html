@@ -193,7 +193,7 @@
     <div class="griglia-form">
       <div>
         <label for="inputNome">Nome del giovane giocatore</label>
-        <input id="inputNome" type="text" placeholder="Es. Christian" value="Christian" />
+        <input id="inputNome" type="text" placeholder="Es. Christian">
       </div>
       <div>
         <label for="inputRuolo">Titolo / Ruolo</label>
@@ -215,7 +215,7 @@
       <div class="collana">I Sogni del Calcio • Volume 1</div>
       <h1 class="titolo">Attestato del Numero 1</h1>
       <p class="sottotitolo">Si certifica con stima che</p>
-      <div class="nome-giocatore" id="outNome">Christian</div>
+      <div class="nome-giocatore" id="outNome"></div>
       <p class="testo-diploma">
         ha completato la lettura di <strong><em>Il Sogno del Portiere</em></strong>, affrontando con coraggio,
         ascolto e spirito di squadra le sfide tra i pali, la gestione dell'errore, la voce in difesa
@@ -253,7 +253,7 @@
     function aggiorna() {
       const nome = inputNome.value.trim();
       const ruolo = inputRuolo.value.trim();
-      outNome.textContent = nome || "Giovane Giocatore";
+      outNome.textContent = nome || "";
       outRuolo.textContent = ruolo || "Portiere — Il Numero 1";
       outData.textContent = formattaData(inputData.value);
     }
@@ -267,7 +267,7 @@
     inputData.addEventListener("change", aggiorna);
 
     btnReset.addEventListener("click", () => {
-      inputNome.value = "Christian";
+      inputNome.value = "";
       inputRuolo.value = "Portiere — Il Numero 1";
       inputData.value = oggi;
       aggiorna();
