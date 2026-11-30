@@ -169,77 +169,87 @@
     }
 
     @media print {
-      @page {
-        size: A4 portrait;
-        margin: 8mm;
-      }
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
 
-      html, body {
-        margin: 0 !important;
-        padding: 0 !important;
-        width: 100% !important;
-        height: auto !important;
-        background: #ffffff !important;
-      }
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    background: #ffffff !important;
+  }
 
-      .controlli,
-      button {
-        display: none !important;
-      }
+  .controlli,
+  button {
+    display: none !important;
+  }
 
-      .foglio-wrapper {
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
+  .foglio-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
 
-      .attestato {
-        box-shadow: none !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        padding: 24px 28px !important;
-        margin: 0 auto !important;
-        outline-offset: -8px !important;
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
-      }
+  .attestato {
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 266mm !important;
+    padding: 46px 40px !important;
+    margin: 0 auto !important;
+    outline-offset: -12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
 
-      .collana {
-        margin-bottom: 6px !important;
-      }
+  .collana {
+    font-size: 1.05rem !important;
+    margin-bottom: 10px !important;
+  }
 
-      .titolo {
-        font-size: 1.85rem !important;
-        margin: 4px 0 10px !important;
-      }
+  .titolo {
+    font-size: 2.35rem !important;
+    margin: 10px 0 18px !important;
+  }
 
-      .sottotitolo {
-        margin: 0 auto 12px !important;
-        line-height: 1.35 !important;
-      }
+  .sottotitolo {
+    font-size: 1.15rem !important;
+    margin: 0 auto 24px !important;
+    line-height: 1.5 !important;
+  }
 
-      .nome-giocatore {
-        font-size: 1.85rem !important;
-        margin: 4px 0 14px !important;
-        padding: 2px 14px 6px !important;
-      }
+  .nome-giocatore {
+    font-size: 2.4rem !important;
+    min-width: 340px !important;
+    margin: 12px 0 28px !important;
+    padding: 8px 22px 12px !important;
+  }
 
-      .testo-diploma {
-        font-size: 1rem !important;
-        line-height: 1.45 !important;
-        margin: 0 auto 16px !important;
-      }
+  .testo-diploma {
+    font-size: 1.22rem !important;
+    line-height: 1.75 !important;
+    max-width: 90% !important;
+    margin: 0 auto 32px !important;
+  }
 
-      .firme {
-        margin-top: 16px !important;
-        padding-top: 4px !important;
-      }
+  .firme {
+    margin-top: 36px !important;
+    padding-top: 12px !important;
+    font-size: 1.05rem !important;
+  }
 
-      .linea-firma {
-        margin-top: 18px !important;
-      }
-    }
+  .linea-firma {
+    margin-top: 36px !important;
+    padding-top: 8px !important;
+  }
+}
   </style>
 </head>
 <body>
