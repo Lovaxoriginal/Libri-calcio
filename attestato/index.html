@@ -169,22 +169,48 @@
     }
 
     @media print {
-      body {
-        background: #ffffff;
-        padding: 0;
-      }
-      .controlli {
-        display: none;
-      }
-      .attestato {
-        box-shadow: none;
-        width: 100%;
-        min-height: 95vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-    }
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    background: #ffffff !important;
+  }
+
+  .controlli {
+    display: none !important;
+  }
+
+  .foglio-wrapper {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .attestato {
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    height: auto !important;
+    max-height: 188mm !important;
+    padding: 14px 20px !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
   </style>
 </head>
 <body>
